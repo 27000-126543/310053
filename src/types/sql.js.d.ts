@@ -1,0 +1,23 @@
+declare module 'sql.js' {
+  interface SqlJsStatic {
+    Database: new (data?: ArrayLike<number> | Buffer) => Database;
+  }
+
+  interface Database {
+    run(sql: string, params?: any[]): Database;
+    exec(sql: string): any[];
+    prepare(sql: string): Statement;
+    export(): Uint8Array;
+    close(): void;
+  }
+
+  interface Statement {
+    bind(params?: any[]): boolean;
+    step(): boolean;
+    getAsObject(): any;
+    free(): boolean;
+  }
+
+  export type { Database, Statement, SqlJsStatic };
+  export default function initSqlJs(config?: any): Promise<SqlJsStatic>;
+}
